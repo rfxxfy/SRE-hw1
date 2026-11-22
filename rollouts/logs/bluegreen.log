@@ -1,0 +1,14 @@
+[22:18:26] Strategy: bluegreen
+[22:18:26] $ kubectl apply -f /Users/adkhorst/pythonProjects/SRE-hw1/rollouts/routes/blue.yaml
+httproute.gateway.networking.k8s.io/taskboard-route configured
+[22:18:27] HTTPRoute blue: Accepted=True, ResolvedRefs=True, generation=1
+[22:18:28] bluegreen-blue: 20/20, versions={'v1': 20}
+[22:18:28] $ kubectl apply -f /Users/adkhorst/pythonProjects/SRE-hw1/rollouts/routes/green.yaml
+httproute.gateway.networking.k8s.io/taskboard-route configured
+[22:18:28] HTTPRoute green: Accepted=True, ResolvedRefs=True, generation=2
+[22:18:29] bluegreen-green: 20/20, versions={'v2': 20}
+[22:18:29] $ kubectl apply -f /Users/adkhorst/pythonProjects/SRE-hw1/rollouts/routes/blue.yaml
+httproute.gateway.networking.k8s.io/taskboard-route configured
+[22:18:29] HTTPRoute blue: Accepted=True, ResolvedRefs=True, generation=3
+[22:18:30] bluegreen-rollback: 20/20, versions={'v1': 20}
+[22:18:30] Demo finished

@@ -1,0 +1,172 @@
+[22:19:03] Strategy: shadow
+[22:19:03] $ kubectl apply -f /Users/adkhorst/pythonProjects/SRE-hw1/rollouts/routes/shadow.yaml
+httproute.gateway.networking.k8s.io/taskboard-route configured
+[22:19:03] HTTPRoute shadow: Accepted=True, ResolvedRefs=True, generation=10
+[22:19:04] shadow-client: 20/20, versions={'v1': 20}
+[22:19:04] POST /api/tasks: status=201, version=v1, id=12
+[22:19:04] DELETE /api/tasks/12: status=204, version=v1
+[22:19:04] No duplicate task remained in PostgreSQL
+[22:19:07] $ kubectl logs deployment/taskboard-shadow --since=5m
+10.244.0.1 - - [22/Nov/2026:19:14:08 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:14:10 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:14:15 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:14:18 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:14:20 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.28 - - [22/Nov/2026:19:14:21 +0000] "GET /metrics HTTP/1.1" 200 9018 "-" "vm_promscrape"
+10.244.0.1 - - [22/Nov/2026:19:14:25 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:14:28 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:14:30 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:14:35 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.28 - - [22/Nov/2026:19:14:36 +0000] "GET /metrics HTTP/1.1" 200 9018 "-" "vm_promscrape"
+10.244.0.1 - - [22/Nov/2026:19:14:38 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:14:40 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:14:45 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:14:48 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:14:50 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.28 - - [22/Nov/2026:19:14:51 +0000] "GET /metrics HTTP/1.1" 200 9032 "-" "vm_promscrape"
+10.244.0.1 - - [22/Nov/2026:19:14:55 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:14:58 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:15:00 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:15:05 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.28 - - [22/Nov/2026:19:15:06 +0000] "GET /metrics HTTP/1.1" 200 9048 "-" "vm_promscrape"
+10.244.0.1 - - [22/Nov/2026:19:15:08 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:15:10 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:15:15 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:15:18 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:15:20 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.28 - - [22/Nov/2026:19:15:21 +0000] "GET /metrics HTTP/1.1" 200 9035 "-" "vm_promscrape"
+10.244.0.1 - - [22/Nov/2026:19:15:25 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:15:28 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:15:30 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:15:35 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.28 - - [22/Nov/2026:19:15:36 +0000] "GET /metrics HTTP/1.1" 200 9033 "-" "vm_promscrape"
+10.244.0.1 - - [22/Nov/2026:19:15:38 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:15:40 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:15:45 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:15:48 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:15:50 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.28 - - [22/Nov/2026:19:15:51 +0000] "GET /metrics HTTP/1.1" 200 9035 "-" "vm_promscrape"
+10.244.0.1 - - [22/Nov/2026:19:15:55 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:15:58 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:16:00 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:16:05 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.28 - - [22/Nov/2026:19:16:06 +0000] "GET /metrics HTTP/1.1" 200 9035 "-" "vm_promscrape"
+10.244.0.1 - - [22/Nov/2026:19:16:08 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:16:10 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:16:15 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:16:18 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:16:20 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.28 - - [22/Nov/2026:19:16:21 +0000] "GET /metrics HTTP/1.1" 200 9034 "-" "vm_promscrape"
+10.244.0.1 - - [22/Nov/2026:19:16:25 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:16:28 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:16:30 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:16:35 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.28 - - [22/Nov/2026:19:16:36 +0000] "GET /metrics HTTP/1.1" 200 9034 "-" "vm_promscrape"
+10.244.0.1 - - [22/Nov/2026:19:16:38 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:16:40 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:16:45 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:16:48 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:16:50 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.28 - - [22/Nov/2026:19:16:51 +0000] "GET /metrics HTTP/1.1" 200 9048 "-" "vm_promscrape"
+10.244.0.1 - - [22/Nov/2026:19:16:55 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:16:58 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:17:00 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:17:05 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.28 - - [22/Nov/2026:19:17:06 +0000] "GET /metrics HTTP/1.1" 200 9048 "-" "vm_promscrape"
+10.244.0.1 - - [22/Nov/2026:19:17:08 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:17:10 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:17:15 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:17:18 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:17:20 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.28 - - [22/Nov/2026:19:17:21 +0000] "GET /metrics HTTP/1.1" 200 9034 "-" "vm_promscrape"
+10.244.0.1 - - [22/Nov/2026:19:17:25 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:17:28 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:17:30 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:17:35 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.28 - - [22/Nov/2026:19:17:36 +0000] "GET /metrics HTTP/1.1" 200 9034 "-" "vm_promscrape"
+10.244.0.1 - - [22/Nov/2026:19:17:38 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:17:40 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:17:45 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:17:48 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:17:50 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.28 - - [22/Nov/2026:19:17:51 +0000] "GET /metrics HTTP/1.1" 200 9033 "-" "vm_promscrape"
+10.244.0.1 - - [22/Nov/2026:19:17:55 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:17:58 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:18:00 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:18:05 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.28 - - [22/Nov/2026:19:18:06 +0000] "GET /metrics HTTP/1.1" 200 9033 "-" "vm_promscrape"
+10.244.0.1 - - [22/Nov/2026:19:18:08 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:18:10 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:18:15 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:18:18 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:18:20 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.28 - - [22/Nov/2026:19:18:21 +0000] "GET /metrics HTTP/1.1" 200 9033 "-" "vm_promscrape"
+10.244.0.1 - - [22/Nov/2026:19:18:25 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:18:28 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:18:30 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:18:35 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.28 - - [22/Nov/2026:19:18:36 +0000] "GET /metrics HTTP/1.1" 200 9033 "-" "vm_promscrape"
+10.244.0.1 - - [22/Nov/2026:19:18:38 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:18:40 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:18:45 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:18:48 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:18:50 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.28 - - [22/Nov/2026:19:18:51 +0000] "GET /metrics HTTP/1.1" 200 9033 "-" "vm_promscrape"
+10.244.0.1 - - [22/Nov/2026:19:18:55 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:18:58 +0000] "GET /healthz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.1 - - [22/Nov/2026:19:19:00 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+{"event": "http_request", "version": "v2", "pod": "taskboard-shadow-c94b54bdc-89mx6", "shadow": true, "method": "GET", "path": "/api/version", "status": 200, "request_id": "", "audience": ""}
+10.244.0.46 - - [22/Nov/2026:19:19:04 +0000] "GET /api/version HTTP/1.1" 200 72 "-" "Python-urllib/3.14"
+{"event": "http_request", "version": "v2", "pod": "taskboard-shadow-c94b54bdc-89mx6", "shadow": true, "method": "GET", "path": "/api/version", "status": 200, "request_id": "shadow-client-0000", "audience": ""}
+10.244.0.46 - - [22/Nov/2026:19:19:04 +0000] "GET /api/version HTTP/1.1" 200 72 "-" "Python-urllib/3.14"
+{"event": "http_request", "version": "v2", "pod": "taskboard-shadow-c94b54bdc-89mx6", "shadow": true, "method": "GET", "path": "/api/version", "status": 200, "request_id": "shadow-client-0001", "audience": ""}
+10.244.0.46 - - [22/Nov/2026:19:19:04 +0000] "GET /api/version HTTP/1.1" 200 72 "-" "Python-urllib/3.14"
+{"event": "http_request", "version": "v2", "pod": "taskboard-shadow-c94b54bdc-89mx6", "shadow": true, "method": "GET", "path": "/api/version", "status": 200, "request_id": "shadow-client-0002", "audience": ""}
+10.244.0.46 - - [22/Nov/2026:19:19:04 +0000] "GET /api/version HTTP/1.1" 200 72 "-" "Python-urllib/3.14"
+{"event": "http_request", "version": "v2", "pod": "taskboard-shadow-c94b54bdc-89mx6", "shadow": true, "method": "GET", "path": "/api/version", "status": 200, "request_id": "shadow-client-0003", "audience": ""}
+10.244.0.46 - - [22/Nov/2026:19:19:04 +0000] "GET /api/version HTTP/1.1" 200 72 "-" "Python-urllib/3.14"
+{"event": "http_request", "version": "v2", "pod": "taskboard-shadow-c94b54bdc-89mx6", "shadow": true, "method": "GET", "path": "/api/version", "status": 200, "request_id": "shadow-client-0004", "audience": ""}
+10.244.0.46 - - [22/Nov/2026:19:19:04 +0000] "GET /api/version HTTP/1.1" 200 72 "-" "Python-urllib/3.14"
+{"event": "http_request", "version": "v2", "pod": "taskboard-shadow-c94b54bdc-89mx6", "shadow": true, "method": "GET", "path": "/api/version", "status": 200, "request_id": "shadow-client-0005", "audience": ""}
+10.244.0.46 - - [22/Nov/2026:19:19:04 +0000] "GET /api/version HTTP/1.1" 200 72 "-" "Python-urllib/3.14"
+{"event": "http_request", "version": "v2", "pod": "taskboard-shadow-c94b54bdc-89mx6", "shadow": true, "method": "GET", "path": "/api/version", "status": 200, "request_id": "shadow-client-0006", "audience": ""}
+10.244.0.46 - - [22/Nov/2026:19:19:04 +0000] "GET /api/version HTTP/1.1" 200 72 "-" "Python-urllib/3.14"
+{"event": "http_request", "version": "v2", "pod": "taskboard-shadow-c94b54bdc-89mx6", "shadow": true, "method": "GET", "path": "/api/version", "status": 200, "request_id": "shadow-client-0007", "audience": ""}
+10.244.0.46 - - [22/Nov/2026:19:19:04 +0000] "GET /api/version HTTP/1.1" 200 72 "-" "Python-urllib/3.14"
+{"event": "http_request", "version": "v2", "pod": "taskboard-shadow-c94b54bdc-89mx6", "shadow": true, "method": "GET", "path": "/api/version", "status": 200, "request_id": "shadow-client-0008", "audience": ""}
+10.244.0.46 - - [22/Nov/2026:19:19:04 +0000] "GET /api/version HTTP/1.1" 200 72 "-" "Python-urllib/3.14"
+{"event": "http_request", "version": "v2", "pod": "taskboard-shadow-c94b54bdc-89mx6", "shadow": true, "method": "GET", "path": "/api/version", "status": 200, "request_id": "shadow-client-0009", "audience": ""}
+10.244.0.46 - - [22/Nov/2026:19:19:04 +0000] "GET /api/version HTTP/1.1" 200 72 "-" "Python-urllib/3.14"
+{"event": "http_request", "version": "v2", "pod": "taskboard-shadow-c94b54bdc-89mx6", "shadow": true, "method": "GET", "path": "/api/version", "status": 200, "request_id": "shadow-client-0010", "audience": ""}
+10.244.0.46 - - [22/Nov/2026:19:19:04 +0000] "GET /api/version HTTP/1.1" 200 72 "-" "Python-urllib/3.14"
+{"event": "http_request", "version": "v2", "pod": "taskboard-shadow-c94b54bdc-89mx6", "shadow": true, "method": "GET", "path": "/api/version", "status": 200, "request_id": "shadow-client-0011", "audience": ""}
+10.244.0.46 - - [22/Nov/2026:19:19:04 +0000] "GET /api/version HTTP/1.1" 200 72 "-" "Python-urllib/3.14"
+{"event": "http_request", "version": "v2", "pod": "taskboard-shadow-c94b54bdc-89mx6", "shadow": true, "method": "GET", "path": "/api/version", "status": 200, "request_id": "shadow-client-0012", "audience": ""}
+10.244.0.46 - - [22/Nov/2026:19:19:04 +0000] "GET /api/version HTTP/1.1" 200 72 "-" "Python-urllib/3.14"
+{"event": "http_request", "version": "v2", "pod": "taskboard-shadow-c94b54bdc-89mx6", "shadow": true, "method": "GET", "path": "/api/version", "status": 200, "request_id": "shadow-client-0013", "audience": ""}
+10.244.0.46 - - [22/Nov/2026:19:19:04 +0000] "GET /api/version HTTP/1.1" 200 72 "-" "Python-urllib/3.14"
+{"event": "http_request", "version": "v2", "pod": "taskboard-shadow-c94b54bdc-89mx6", "shadow": true, "method": "GET", "path": "/api/version", "status": 200, "request_id": "shadow-client-0014", "audience": ""}
+10.244.0.46 - - [22/Nov/2026:19:19:04 +0000] "GET /api/version HTTP/1.1" 200 72 "-" "Python-urllib/3.14"
+{"event": "http_request", "version": "v2", "pod": "taskboard-shadow-c94b54bdc-89mx6", "shadow": true, "method": "GET", "path": "/api/version", "status": 200, "request_id": "shadow-client-0015", "audience": ""}
+10.244.0.46 - - [22/Nov/2026:19:19:04 +0000] "GET /api/version HTTP/1.1" 200 72 "-" "Python-urllib/3.14"
+{"event": "http_request", "version": "v2", "pod": "taskboard-shadow-c94b54bdc-89mx6", "shadow": true, "method": "GET", "path": "/api/version", "status": 200, "request_id": "shadow-client-0016", "audience": ""}
+10.244.0.46 - - [22/Nov/2026:19:19:04 +0000] "GET /api/version HTTP/1.1" 200 72 "-" "Python-urllib/3.14"
+{"event": "http_request", "version": "v2", "pod": "taskboard-shadow-c94b54bdc-89mx6", "shadow": true, "method": "GET", "path": "/api/version", "status": 200, "request_id": "shadow-client-0017", "audience": ""}
+10.244.0.46 - - [22/Nov/2026:19:19:04 +0000] "GET /api/version HTTP/1.1" 200 72 "-" "Python-urllib/3.14"
+{"event": "http_request", "version": "v2", "pod": "taskboard-shadow-c94b54bdc-89mx6", "shadow": true, "method": "GET", "path": "/api/version", "status": 200, "request_id": "shadow-client-0018", "audience": ""}
+10.244.0.46 - - [22/Nov/2026:19:19:04 +0000] "GET /api/version HTTP/1.1" 200 72 "-" "Python-urllib/3.14"
+{"event": "http_request", "version": "v2", "pod": "taskboard-shadow-c94b54bdc-89mx6", "shadow": true, "method": "GET", "path": "/api/version", "status": 200, "request_id": "shadow-client-0019", "audience": ""}
+10.244.0.46 - - [22/Nov/2026:19:19:04 +0000] "GET /api/version HTTP/1.1" 200 72 "-" "Python-urllib/3.14"
+{"event": "http_request", "version": "v2", "pod": "taskboard-shadow-c94b54bdc-89mx6", "shadow": true, "method": "POST", "path": "/api/tasks", "status": 204, "request_id": "shadow-write-0001", "audience": ""}
+10.244.0.46 - - [22/Nov/2026:19:19:04 +0000] "POST /api/tasks HTTP/1.1" 204 0 "-" "Python-urllib/3.14"
+{"event": "http_request", "version": "v2", "pod": "taskboard-shadow-c94b54bdc-89mx6", "shadow": true, "method": "DELETE", "path": "/api/tasks/12", "status": 204, "request_id": "shadow-write-0002", "audience": ""}
+10.244.0.46 - - [22/Nov/2026:19:19:04 +0000] "DELETE /api/tasks/12 HTTP/1.1" 204 0 "-" "Python-urllib/3.14"
+{"event": "http_request", "version": "v2", "pod": "taskboard-shadow-c94b54bdc-89mx6", "shadow": true, "method": "GET", "path": "/api/tasks", "status": 200, "request_id": "", "audience": ""}
+10.244.0.46 - - [22/Nov/2026:19:19:04 +0000] "GET /api/tasks HTTP/1.1" 200 1501 "-" "Python-urllib/3.14"
+10.244.0.1 - - [22/Nov/2026:19:19:05 +0000] "GET /readyz HTTP/1.1" 200 16 "-" "kube-probe/1.37"
+10.244.0.28 - - [22/Nov/2026:19:19:06 +0000] "GET /metrics HTTP/1.1" 200 15375 "-" "vm_promscrape"
+[22:19:07] shadow backend received 22 mirrored requests; client saw only v1
+[22:19:07] $ kubectl apply -f /Users/adkhorst/pythonProjects/SRE-hw1/rollouts/routes/blue.yaml
+httproute.gateway.networking.k8s.io/taskboard-route configured
+[22:19:08] HTTPRoute blue: Accepted=True, ResolvedRefs=True, generation=11
+[22:19:09] Demo finished

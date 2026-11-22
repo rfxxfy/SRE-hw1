@@ -47,3 +47,5 @@ gunicorn --bind 0.0.0.0:${PORT:-8000} --workers ${WEB_CONCURRENCY:-1} --access-l
 Приложение отдаёт метрики по `GET /metrics`. Установка VictoriaMetrics и проверка сбора описаны в [инструкции по мониторингу](monitoring/README.md).
 
 Правила алертинга, Alertmanager и демонстрация уведомлений описаны в [инструкции по алертам](alerts/README.md).
+
+Развёртывание через Envoy Gateway и пять стратегий обновления описаны в [инструкции по стратегиям](rollouts/README.md). Версия доступна по `GET /api/version`, в заголовке `X-App-Version` и метрике `taskboard_build_info`.

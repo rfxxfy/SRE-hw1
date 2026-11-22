@@ -1,0 +1,39 @@
+$ kubectl get deploy taskboard-web taskboard-green taskboard-shadow
+NAME               READY   UP-TO-DATE   AVAILABLE   AGE
+taskboard-web      2/2     2            2           48d
+taskboard-green    2/2     2            2           15m
+taskboard-shadow   1/1     1            1           15m
+
+$ kubectl get pods -l app in (taskboard-web,taskboard-green,taskboard-shadow)
+NAME                               READY   STATUS    RESTARTS   AGE
+taskboard-green-69ddf97469-fl6w9   1/1     Running   0          15m
+taskboard-green-69ddf97469-p2fwt   1/1     Running   0          15m
+taskboard-shadow-c94b54bdc-89mx6   1/1     Running   0          15m
+taskboard-web-649f58bd8-fxb6n      1/1     Running   0          3m45s
+taskboard-web-649f58bd8-kghwp      1/1     Running   0          3m39s
+
+$ kubectl get pods -n envoy-gateway-system
+NAME                                                        READY   STATUS    RESTARTS   AGE
+envoy-default-taskboard-gateway-eeae8504-7544ddd448-j6xcw   2/2     Running   0          5m19s
+envoy-gateway-867b7df877-w9brx                              1/1     Running   0          5m21s
+
+$ kubectl get gatewayclass,gateway,httproute
+NAME                                        CONTROLLER                                      ACCEPTED   AGE
+gatewayclass.gateway.networking.k8s.io/eg   gateway.envoyproxy.io/gatewayclass-controller   True       12m
+
+NAME                                                  CLASS   ADDRESS     PROGRAMMED   AGE
+gateway.gateway.networking.k8s.io/taskboard-gateway   eg      127.0.0.1   True         12m
+
+NAME                                                  HOSTNAMES   AGE
+httproute.gateway.networking.k8s.io/taskboard-route               12m
+
+$ curl -sSi http://127.0.0.1:18080/api/version
+HTTP/1.1 200 OK
+server: gunicorn
+date: Sun, 22 Nov 2026 19:21:53 GMT
+content-type: application/json
+content-length: 70
+x-app-version: v1
+x-pod-name: taskboard-web-649f58bd8-fxb6n
+
+{"pod":"taskboard-web-649f58bd8-fxb6n","shadow":false,"version":"v1"}

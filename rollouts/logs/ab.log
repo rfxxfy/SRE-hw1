@@ -1,0 +1,12 @@
+[22:18:53] Strategy: ab
+[22:18:53] $ kubectl apply -f /Users/adkhorst/pythonProjects/SRE-hw1/rollouts/routes/ab.yaml
+httproute.gateway.networking.k8s.io/taskboard-route configured
+[22:18:53] HTTPRoute ab: Accepted=True, ResolvedRefs=True, generation=8
+[22:18:54] ab-default: 20/30, versions={'v1': 20}
+[22:18:54] ab-default: 30/30, versions={'v1': 30}
+[22:18:54] ab-beta: 20/30, versions={'v2': 20}
+[22:18:54] ab-beta: 30/30, versions={'v2': 30}
+[22:18:54] $ kubectl apply -f /Users/adkhorst/pythonProjects/SRE-hw1/rollouts/routes/blue.yaml
+httproute.gateway.networking.k8s.io/taskboard-route configured
+[22:18:55] HTTPRoute blue: Accepted=True, ResolvedRefs=True, generation=9
+[22:18:56] Demo finished

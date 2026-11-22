@@ -1,3 +1,4 @@
+import json
 import os
 
 import psycopg
@@ -6,6 +7,7 @@ from prometheus_client import (
     CollectorRegistry,
     Counter,
     GCCollector,
+    Info,
     PlatformCollector,
     ProcessCollector,
 )
@@ -46,6 +48,9 @@ def task_input(data):
 def create_app(database_url=None):
     app = Flask(__name__, static_folder="static")
     app.config["DATABASE_URL"] = database_url or os.environ["DATABASE_URL"]
+    version = os.getenv("APP_VERSION", "dev")
+    pod = os.getenv("POD_NAME", "local")
+    shadow = os.getenv("SHADOW_READ_ONLY", "false").lower() == "true"
     registry = CollectorRegistry(auto_describe=True)
     ProcessCollector(registry=registry)
     PlatformCollector(registry=registry)
@@ -55,6 +60,30 @@ def create_app(database_url=None):
     tasks_updated = Counter("taskboard_tasks_updated_total", "Tasks updated", registry=registry)
     tasks_completed = Counter("taskboard_tasks_completed_total", "Tasks marked done", registry=registry)
     tasks_deleted = Counter("taskboard_tasks_deleted_total", "Tasks deleted", registry=registry)
+    Info("taskboard_build", "Application build", registry=registry).info({"version": version})
+
+    @app.before_request
+    def protect_shadow():
+        if shadow and request.method not in ("GET", "HEAD", "OPTIONS"):
+            return "", 204
+
+    @app.after_request
+    def add_version(response):
+        response.headers["X-App-Version"] = version
+        response.headers["X-Pod-Name"] = pod
+        if request.path.startswith("/api/"):
+            print(json.dumps({
+                "event": "http_request",
+                "version": version,
+                "pod": pod,
+                "shadow": shadow,
+                "method": request.method,
+                "path": request.path,
+                "status": response.status_code,
+                "request_id": request.headers.get("X-Demo-Request-ID", ""),
+                "audience": request.headers.get("X-Audience", ""),
+            }), flush=True)
+        return response
 
     def connect():
         return psycopg.connect(current_app.config["DATABASE_URL"], row_factory=dict_row)
@@ -77,6 +106,10 @@ def create_app(database_url=None):
         with connect() as connection:
             connection.execute("SELECT 1 FROM tasks LIMIT 0")
         return {"status": "ok"}
+
+    @app.get("/api/version")
+    def app_version():
+        return {"version": version, "pod": pod, "shadow": shadow}
 
     @app.get("/api/tasks")
     def list_tasks():

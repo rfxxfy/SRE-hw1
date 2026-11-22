@@ -3,7 +3,12 @@ kind: Deployment
 metadata:
   name: taskboard-web
 spec:
-  replicas: 1
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
   selector:
     matchLabels:
       app: taskboard-web
@@ -18,7 +23,7 @@ spec:
     spec:
       containers:
         - name: web
-          image: taskboard:k8s-v2
+          image: taskboard:release-v1
           imagePullPolicy: Never
           ports:
             - name: http
@@ -31,6 +36,10 @@ spec:
                 secretKeyRef:
                   name: taskboard-db
                   key: password
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
           livenessProbe:
             httpGet:
               path: /healthz
