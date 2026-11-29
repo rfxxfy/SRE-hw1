@@ -1,0 +1,133 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: taskboard-v1
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: taskboard
+      version: v1
+  template:
+    metadata:
+      labels:
+        app: taskboard
+        version: v1
+    spec:
+      containers:
+        - name: web
+          image: taskboard:release-v1
+          imagePullPolicy: Never
+          ports:
+            - name: http
+              containerPort: 8000
+          env:
+            - name: DATABASE_URL
+              value: postgresql://tasks@taskboard-postgres:5432/tasks
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: taskboard-db
+                  key: password
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 256Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: taskboard-v1
+spec:
+  type: ClusterIP
+  selector:
+    app: taskboard
+    version: v1
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: taskboard-v2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: taskboard
+      version: v2
+  template:
+    metadata:
+      labels:
+        app: taskboard
+        version: v2
+    spec:
+      containers:
+        - name: web
+          image: taskboard:release-v2
+          imagePullPolicy: Never
+          ports:
+            - name: http
+              containerPort: 8000
+          env:
+            - name: DATABASE_URL
+              value: postgresql://tasks@taskboard-postgres:5432/tasks
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: taskboard-db
+                  key: password
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 256Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: taskboard-v2
+spec:
+  type: ClusterIP
+  selector:
+    app: taskboard
+    version: v2
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http

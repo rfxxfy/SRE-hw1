@@ -1,0 +1,15 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: taskboard-split-route
+spec:
+  parentRefs:
+    - name: taskboard-split-gateway
+  rules:
+    - backendRefs:
+        - name: taskboard-v1
+          port: 8000
+          weight: 90
+        - name: taskboard-v2
+          port: 8000
+          weight: 10
