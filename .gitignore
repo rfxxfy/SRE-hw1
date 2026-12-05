@@ -4,3 +4,14 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 dist/
+.DS_Store
+*.zip
+*.tgz
+*.mp4
+*.pdf
+/alerts/screenshots/
+/grafana/screenshots/
+/rollouts/logs/
+/rollouts/videos/
+/traffic-split/results.json
+/traffic-split/results.jsonl

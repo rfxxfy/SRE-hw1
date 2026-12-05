@@ -52,5 +52,3 @@ kubectl logs deployment/taskboard-shadow --since=10m
 ```
 
 Маршруты в `rollouts/routes/` применяются по одному: все манифесты обновляют один `HTTPRoute` с именем `taskboard-route`.
-
-Видео в `rollouts/videos/` воспроизводят сохранённый терминальный вывод. Для повторной сборки этих видео нужны Pillow и ffmpeg: `python3 -m pip install Pillow`, затем `python3 rollouts/render_videos.py`.

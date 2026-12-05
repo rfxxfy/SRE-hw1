@@ -16,8 +16,6 @@ helm repo update
 helm upgrade --install vm-single vm/victoria-metrics-single --version 0.49.0 -n monitoring --create-namespace -f monitoring/values.yaml --wait
 ```
 
-Архив также содержит скачанный чарт `monitoring/victoria-metrics-single-0.49.0.tgz`. При необходимости можно передать этот файл Helm вместо имени `vm/victoria-metrics-single` и опустить `--version`.
-
 Если в кластере уже есть Job `taskboard-migrate` из прошлого задания, перед `kubectl apply` удалите только завершённую Job: `kubectl delete job taskboard-migrate`. Kubernetes не разрешает изменить её шаблон Pod.
 
 Проверка:
